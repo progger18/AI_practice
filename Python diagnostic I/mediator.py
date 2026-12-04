@@ -1,16 +1,12 @@
-import pandas as pd
+from ultralytics import YOLO
 
-df = pd.DataFrame({
-    "entity": ["LINE", "ARC", "CIRCLE", "LINE"],
-    "lenght": [5.0, 3.2, None, 7.5],
-    "angle": [90, 45, None, 0],
-    "class": ["wall", "other", "other", "wall"]
-})
+model = YOLO("")
 
-# print(df.head())
-# print(df.tail())
-# print(df.shape)
-# print(df.info())
-# print(df.describe())
-# print(df.isna().sum())
-# print(df["class"].value_counts())
+results = model.train(
+    data="dataset/data.yaml",
+    epochs=50,
+    imgsz=640,
+    batch=16,
+    project="floorplan_ai",
+    name="exp1"
+)
