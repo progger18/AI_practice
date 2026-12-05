@@ -1,16 +1,18 @@
 from ultralytics import YOLO
 
-# 1. Используем модель для ДЕТЕКЦИИ (без -seg) и легкую версию 'n' (nano) для быстрого старта на CPU
-model = YOLO("yolov8n.pt")
+model = YOLO(r"runs\detect\floorplan_ai\exp1\weights\best.pt")
 
-# 2. Запускаем обучение с параметрами, безопасными для Windows и CPU
-if __name__ == '__main__':
-    results = model.train(
-        data=r"C:\Users\knyaz\OneDrive\Рабочий стол\Desktop_Shortcuts\FireCAD AI\Code\AI_practice\dataset\floor-plans-500-annotated-object-detection\versions\1\data.yaml",
-        epochs=25,
-        imgsz=640,
-        batch=4,
-        workers=0,
-        project="floorplan_ai",
-        name="exp1"
-    )
+results = model.predict(
+    source=r"C:\Users\knyaz\YandexDisk\Скриншоты\Fogard_test.png",
+    conf=0.25,
+    save=True
+)
+
+for r in results:
+    print(f"Найдено объектов: {len(r.boxes)}")
+    for box in r.boxes:
+        cls_id = int(box.cls[0])
+        name = model.names[cls_id]
+        conf = float(box.conf[0])
+        coords = [round(x, 1) for x in box.xyxy[0].tolist()]
+        print(f" - {name}: уверенность {conf:.2f}, координаты {coords}")
