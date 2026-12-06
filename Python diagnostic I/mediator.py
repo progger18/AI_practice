@@ -3,7 +3,7 @@ from ultralytics import YOLO
 model = YOLO(r"runs\detect\floorplan_ai\exp1\weights\best.pt")
 
 results = model.predict(
-    source=r"C:\Users\knyaz\YandexDisk\Скриншоты\Fogard_test.png",
+    source=r"C:\Users\knyaz\OneDrive\Рабочий стол\Desktop_Shortcuts\FireCAD AI\Code\AI_practice\check_dataset\check_on_parking.png",
     conf=0.25,
     save=True
 )
